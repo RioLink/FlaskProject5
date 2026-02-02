@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Розробники та ігри</h1>
+
+{% for d in devs %}
+  <h2>{{ d.name }} ({{ d.country }})</h2>
+  <ul>
+    {% for g in d.games %}
+      <li>{{ g.title }} — {{ g.genre }}</li>
+    {% endfor %}
+  </ul>
+{% endfor %}
+</body>
+</html>

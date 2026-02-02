@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Ігри та гравці</title>
+</head>
+<body>
+
+<h1>Ігри та гравці</h1>
+
+{% for game in games %}
+    <h2>
+        {{ game.title }}
+        ({{ game.genre }})
+        — {{ game.developer.name }}
+    </h2>
+
+    <ul>
+        {% for gamer in game.gamers %}
+            <li>{{ gamer.nickname }}</li>
+        {% else %}
+            <li><i>Ніхто не грає</i></li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+{% endfor %}
+
+</body>
+</html>

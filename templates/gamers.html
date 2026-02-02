@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Гравці</title>
+</head>
+<body>
+
+<h1>Гравці та профілі</h1>
+
+{% for gamer in gamers %}
+    <h2>{{ gamer.nickname }}</h2>
+
+    <p>
+        Профіль:
+        {% if gamer.profile %}
+            рівень {{ gamer.profile.level }}
+        {% else %}
+            <i>профіль відсутній</i>
+        {% endif %}
+    </p>
+
+    <p>Ігри:</p>
+    <ul>
+        {% for game in gamer.games %}
+            <li>{{ game.title }} ({{ game.genre }})</li>
+        {% else %}
+            <li><i>не грає в ігри</i></li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+{% endfor %}
+
+</body>
+</html>
